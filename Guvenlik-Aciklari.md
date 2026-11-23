@@ -1,0 +1,36 @@
+# Güvenlik Açıkları
+
+## Nasıl tespit edilir?
+
+- **Linux:** Kurulu paket sürümleri [OSV.dev](https://osv.dev) üzerinden dağıtımların resmî güvenlik verileriyle eşleştirilir. Debian, Ubuntu ve Alpine'de kaynak paket, RPM dağıtımlarında epoch'lu ikili paket sürümü kullanılır.
+- **Windows:** Bekleyen her KB'nin düzelttiği CVE'ler Microsoft Security Update Guide'dan alınır; geride kalan sunucularda yerini aldığı eski güncellemeler de hesaba katılır.
+- **Önceliklendirme:** CISA Known Exploited Vulnerabilities (KEV) kataloğundaki açıklar ayrıca işaretlenir; FIRST EPSS puanı (30 gün içinde istismar olasılığı) her açıkta gösterilir.
+- Açık başlıkları, açıklamalar ve CVSS puanları kaynağındaki haliyle gösterilir; çevrilmez.
+
+![Güvenlik açıkları](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/vulnerabilities.png)
+
+## Önem derecesi
+
+Sıra: resmî CVE kaydından hesaplanan CVSS v3 → dağıtımın CVSS v3 puanı → dağıtımın nitel derecesi (Ubuntu priority, Debian urgency, Red Hat) → CVSS v2 → bilinmiyor.
+
+## Çözüm durumları
+
+| Durum | Anlamı |
+|---|---|
+| Açık | Henüz ele alınmadı |
+| İşlemde | Üzerinde çalışılıyor |
+| Risk kabul edildi | Süreli kabul (30/90/180/365 gün); süre dolunca bulgu yeniden açılır |
+| Hatalı tespit | Yanlış pozitif |
+| Çözüldü | Paket güncellenince kendiliğinden |
+
+## Düzeltme süreleri (SLA)
+
+Önem derecesine göre gün sayısı (varsayılan kritik 15, yüksek 30, orta 90, düşük 180). Süresi geçen bulgular işaretlenir, gösterge panelinde ve raporda yer alır, bildirim gönderilir.
+
+## Güvenlik puanı
+
+Her sunucu, grup ve filo için 0-100 puan (yüksek = iyi). Kesintiler: açık CVE'ler (önem derecesi, KEV, EPSS ve SLA'ya göre; bir CVE yalnızca bir kez, en yüksek ölçütle), desteği bitmiş işletim sistemi ve yazılımlar, bir açığa bağlanmamış güvenlik güncellemeleri. Ağırlıklar **Sistem Ayarları → Güvenlik skoru** sayfasından değiştirilir.
+
+## Uyumluluk raporu
+
+**Uyumluluk Raporu** sayfası seçilen dönem ve grup için yazdırılabilir (PDF) bir özet üretir: açık sayıları, tespit ve kapatılan bulgular, ortalama kapatma süresi, KEV açıkları, SLA'sı dolanlar, sunucu durumu, kabul edilen riskler ve güncelleme işleri. ISO 27001 ve KVKK denetimlerinde kanıt olarak kullanılabilir.

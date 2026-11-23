@@ -1,0 +1,1 @@
+netio.patchman · Apache License 2.0 + Commons Clause · Yazılımın kullanımından doğan tüm risk kullanıcıya aittir. · [Depo](https://github.com/alptekinsunnetci/netio.patchman) · [Sürümler](https://github.com/alptekinsunnetci/netio.patchman/releases)
