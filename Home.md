@@ -7,7 +7,7 @@ netio.patchman, yüzlerce Linux ve Windows sunucunun güvenlik açıklarını, b
 ![Gösterge paneli](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/dashboard.png)
 
 > [!WARNING]
-> Yazılım olduğu gibi sunulur. Kullanımından doğan tüm risk kullanıcıya aittir; güncellemeleri önce test sunucularında deneyin ve düzenli yedek alın. Ayrıntılar README'deki **Sorumluluk reddi** bölümündedir.
+> Yazılım olduğu gibi sunulur. Kullanımından doğan tüm risk kullanıcıya aittir; güncellemeleri önce test sunucularında deneyin ve düzenli yedek alın. Ayrıntılar README'deki [Sorumluluk reddi](https://github.com/alptekinsunnetci/netio.patchman/blob/main/README.tr.md#sorumluluk-reddi) bölümündedir.
 
 ## Neler yapar?
 
@@ -45,13 +45,14 @@ Ajan yönetilen sunucuda port açmaz. Belirli aralıklarla merkezi sunucuya bağ
 | CentOS Stream, Amazon Linux, Fedora ve diğerleri | ✓ | — |
 | Windows Server 2016-2025, Windows 10 ve 11 (x64) | Windows Update | ✓ |
 
-Ayrıntılı liste ve dağıtım eşlemeleri için README'deki **Desteklenen sistemler** bölümüne bakın.
+Ayrıntılı liste ve dağıtım eşlemeleri için [README](https://github.com/alptekinsunnetci/netio.patchman/blob/main/README.tr.md)'deki **Desteklenen sistemler** bölümüne bakın.
 
 ## Belgeler
 
 | Belge | İçerik |
 |---|---|
-| [README](https://github.com/alptekinsunnetci/netio.patchman#readme) | Özellikler, hızlı kurulum, yapılandırma |
+| [README (Türkçe)](https://github.com/alptekinsunnetci/netio.patchman/blob/main/README.tr.md) · [English](https://github.com/alptekinsunnetci/netio.patchman#readme) | Özellikler, hızlı kurulum, yapılandırma |
+| [docs/mimari-ve-guvenlik.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/mimari-ve-guvenlik.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/architecture-and-security.md) | Mimari, güven sınırları, tehdit modeli, sıkılaştırma listesi |
 | [docs/kurulum.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kurulum.md) | Kurulum ve işletim kılavuzu |
 | [docs/kullanim.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kullanim.md) | Kullanım kılavuzu |
 | [docs/api.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/api.md) | REST API, Prometheus, entegrasyonlar |
