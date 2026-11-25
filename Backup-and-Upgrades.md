@@ -11,7 +11,8 @@ docker compose up -d --build
 ```
 
 - The database schema is updated automatically on start; take a backup first.
-- With automatic updates on, agents move to the new version on their own.
+- With automatic updates on, agents move to the new version on their own. With signed agent updates, sign the new
+  release and copy it to `/data/agent` first ([Agent Installation](Agent-Installation#signed-agent-updates)).
 - When a new release is published, administrators see a notice in the dashboard (optionally by e-mail).
 
 ### Updating from the dashboard (optional)

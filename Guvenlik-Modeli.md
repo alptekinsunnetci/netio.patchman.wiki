@@ -11,6 +11,8 @@ Bu sayfa kısa bir özettir. Bileşenler, veri akışları, güven sınırları,
 - Panel ajana komut satırı gönderemez. Özel kontroller yalnızca sunucunun yöneticisinin `health.d` dizinine koyduğu, root'a ait betiklerdir.
 - `PATCHMAN_REMOTE_UPDATES=false` ile bir sunucu yalnızca envanter gönderir, iş çalıştırmaz.
 - Ajan kendini güncellerken indirilen dosyanın SHA-256 özetini doğrular ve önceki sürümü saklar.
+- [İmzalı ajan güncellemelerinde](Ajan-Kurulumu#i̇mzalı-ajan-güncellemeleri) ajanlar yalnızca sunucu dışında tutulan bir
+  anahtarla imzalanmış sürümleri kurar; ele geçirilen bir sunucu bile onlara kendi dosyasını dağıtamaz.
 
 ## Sunucu
 

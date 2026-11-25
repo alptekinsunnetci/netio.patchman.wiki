@@ -53,10 +53,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager
 | `PATCHMAN_AUTO_UPDATE` | Ajanın kendini güncellemesi (varsayılan açık) |
 | `PATCHMAN_LOCALE` | Ajan iş mesajlarının dili |
 | `PATCHMAN_WINGET` | Windows'ta winget programlarını listele ve güncelle (varsayılan açık) |
+| `PATCHMAN_UPDATE_KEYS` | Ajan güncellemelerinin imzalanması gereken açık anahtarlar (aşağıya bakın) |
 
 ## Otomatik ajan güncellemesi
 
 **Sistem Ayarları → Ajanlar → Ajanları otomatik olarak güncelle** açıksa (varsayılan), sunucunun dağıttığından farklı sürümdeki ajanlar bir sonraki bağlantıda yeni sürümü indirir, SHA-256 özetini doğrular ve yeniden başlar. Aynı anda en fazla 25 ajan güncellenir.
+
+## İmzalı ajan güncellemeleri
+
+Yalnızca SHA-256 denetiminde merkezi sunucuyu ele geçiren biri tüm ajanlara kendi dosyasını dağıtabilir. İmzalı güncellemeler bu yolu kapatır: sunucunun dışında bir Ed25519 anahtar çifti oluşturursunuz (`netio-patchman-server agent-key`), her ajan sürümünü onunla imzalarsınız (`PATCHMAN_SIGNING_KEY=… scripts/build-agent.sh`), imzalı dosyaları sunucunun `/data/agent` klasörüne koyarsınız ve açık anahtarı ajanlara verirsiniz: **Sistem Ayarları → Ajanlar → Güncelleme imza anahtarları** alanından (ajanlar bir sonraki bağlantıda bir kez kaydeder) veya `agent.env` dosyasında `PATCHMAN_UPDATE_KEYS` ile. Bu ajanlar bundan sonra yalnızca o anahtarla imzalanmış, daha yeni sürümleri kurar; sunucu anahtarı değiştiremez. Anahtar tanımlanmadıkça hiçbir şey değişmez, 1.1.2'den eski ajanlar da çalışmaya devam eder. Ajan Yönetimi sayfasındaki **İmzalı ajan güncellemeleri** uyarısı hâlâ anahtar bekleyen ajanları listeler ve hepsi eşleşen bir anahtara güvendiğinde kaybolur. Adım adım: [kurulum kılavuzu, İmzalı ajan güncellemeleri](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kurulum.md#i̇mzalı-ajan-güncellemeleri).
 
 ## Toplu dağıtım, çevrimdışı kurulum, kaldırma
 

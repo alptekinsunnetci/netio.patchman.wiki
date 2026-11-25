@@ -57,12 +57,25 @@ In `agent.env` (restart the service after a change):
 | `PATCHMAN_AUTO_UPDATE` | The agent updates itself (on by default) |
 | `PATCHMAN_LOCALE` | Language of the agent's job messages |
 | `PATCHMAN_WINGET` | List and update winget programs on Windows (on by default) |
+| `PATCHMAN_UPDATE_KEYS` | Public keys agent updates must be signed with (see below) |
 
 ## Automatic agent updates
 
 With **Settings → Agents → Update agents automatically** on (the default), agents whose version differs from the one
 the server distributes download the new version on their next connection, check its SHA-256 hash and restart. At most
 25 agents update at the same time.
+
+## Signed agent updates
+
+With a SHA-256 check alone, whoever takes over the central server could hand every agent a binary of their own. Signed
+updates close that path: you create an Ed25519 key pair away from the server (`netio-patchman-server agent-key`), sign
+each agent release with it (`PATCHMAN_SIGNING_KEY=… scripts/build-agent.sh`), put the signed files into the server's
+`/data/agent` folder and give the agents the public key, either in **Settings → Agents → Update signing keys** (agents
+save it once at their next connection) or as `PATCHMAN_UPDATE_KEYS` in `agent.env`. Such agents then install only
+newer versions signed with that key; the server cannot change the key. Until a key is set nothing changes, and agents
+older than 1.1.2 keep working. The **Signed agent updates** notice on the Agents page lists the agents that still need a
+key and disappears once all of them trust a matching one. Step by step:
+[installation guide, Signed agent updates](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/installation.md#signed-agent-updates).
 
 ## Mass rollout, offline installation, removal
 

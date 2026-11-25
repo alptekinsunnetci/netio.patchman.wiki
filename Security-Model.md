@@ -13,6 +13,8 @@ This page is a short summary. Components, data flows, trust boundaries, the thre
   administrator put into the `health.d` folder.
 - With `PATCHMAN_REMOTE_UPDATES=false` a server only sends its inventory and runs no jobs.
 - When the agent updates itself, it checks the SHA-256 hash of the downloaded file and keeps the previous version.
+- With [signed agent updates](Agent-Installation#signed-agent-updates) agents install only releases signed with a key
+  kept away from the server, so even a compromised server cannot hand them a binary of its own.
 
 ## Server
 

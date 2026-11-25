@@ -11,7 +11,8 @@ docker compose up -d --build
 ```
 
 - Veritabanı şeması açılışta kendiliğinden güncellenir; öncesinde yedek alın.
-- Ajanlar otomatik güncelleme açıksa yeni sürüme kendiliğinden geçer.
+- Ajanlar otomatik güncelleme açıksa yeni sürüme kendiliğinden geçer. İmzalı ajan güncellemelerinde önce yeni sürümü
+  imzalayıp `/data/agent` klasörüne kopyalayın ([Ajan Kurulumu](Ajan-Kurulumu#i̇mzalı-ajan-güncellemeleri)).
 - Yeni sürüm yayımlandığında yöneticiler panelde uyarı görür (isteğe bağlı e-posta).
 
 ### Panelden güncelleme (isteğe bağlı)
