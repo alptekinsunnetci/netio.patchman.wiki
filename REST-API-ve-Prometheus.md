@@ -1,5 +1,7 @@
 # REST API ve Prometheus
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|REST-API-and-Prometheus]]
+
 ## Anahtar
 
 **Profilim → API anahtarları** bölümünden anahtar oluşturun (`npat_...`, yalnızca bir kez gösterilir). Anahtar oluşturan kullanıcının rolü ve sunucu erişimiyle çalışır; salt okunur anahtarlar hiçbir şeyi değiştiremez. Her istekte:
@@ -22,6 +24,7 @@ Authorization: Bearer npat_...
 | POST | `/api/v1/hosts/{id}/jobs` | İş başlat (yazma yetkili anahtar) |
 | GET | `/api/v1/vulnerabilities` | Filodaki açıklar |
 | GET | `/api/v1/vulnerabilities/{cve}` | Açık ayrıntısı |
+| GET | `/api/v1/compliance/reports`, `/api/v1/compliance/reports/{id}/versions/{n}`, `/api/v1/compliance/evidence` | Uyum raporları, sürümler ve kanıtlar |
 | GET | `/api/v1/software`, `/api/v1/eol`, `/api/v1/drift`, `/api/v1/rollouts`, `/api/v1/groups`, `/api/v1/jobs` | Diğer listeler |
 
 Örnek:

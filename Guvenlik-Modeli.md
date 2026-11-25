@@ -1,5 +1,7 @@
 # Güvenlik Modeli
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Security-Model]]
+
 Bu sayfa kısa bir özettir. Bileşenler, veri akışları, güven sınırları, tehdit modeli ve sıkılaştırma listesi için: **[Mimari ve güvenlik modeli](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/mimari-ve-guvenlik.md)** · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/architecture-and-security.md)
 
 ## Ajan

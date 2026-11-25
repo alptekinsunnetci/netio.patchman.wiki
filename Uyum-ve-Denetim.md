@@ -1,5 +1,7 @@
 # Uyum ve Denetim
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Compliance-and-Audit]]
+
 Denetime giren kuruluşların ihtiyaç duyduğu raporlar tek bir yerden üretilir: kenar çubuğundaki **Uyum ve Denetim**
 grubu. Çerçeve başına ayrı menü veya rapor sistemi yoktur: tek raporlama motoru, tek ortak kanıt deposu ve her çerçeve
 için ayrı kontrol değerlendirmesi vardır.

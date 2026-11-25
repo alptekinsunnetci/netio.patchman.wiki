@@ -1,5 +1,7 @@
 # Ajan Kurulumu
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Agent-Installation]]
+
 Ajan, yönetilen sunucuda çalışan küçük bir programdır. Port açmaz; merkezi sunucuya HTTPS ile bağlanır, envanteri gönderir ve sıradaki işleri alır.
 
 ## Linux

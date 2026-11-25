@@ -1,5 +1,7 @@
 # Sık Sorulan Sorular
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|FAQ]]
+
 **Yönetilen sunucularda port açmam gerekiyor mu?**
 Hayır. Ajan merkezi sunucuya kendisi bağlanır; yalnızca ajanın merkezi sunucuya HTTPS ile erişebilmesi yeterlidir.
 

@@ -1,0 +1,50 @@
+# Inventory and Software
+
+🇬🇧 **English** · 🇹🇷 [[Türkçe|Envanter-ve-Yazilimlar]]
+
+## Server inventory
+
+The **Server Inventory** page shows every server's operating system, state, resource usage, security score,
+vulnerability counts and pending updates. The list can be filtered by state, operating system, platform
+(virtual/physical), group and score, and downloaded as CSV. Bulk updates can be started on selected servers.
+
+![Server inventory](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/servers.png)
+
+Tabs of the server page: **Vulnerabilities**, **Pending Updates**, **Installed Packages**, **Watched**, **Software**,
+**Health**, **Job History**, **System Information**.
+
+## Server groups
+
+Servers are sorted into groups such as "Production", "Test" or "Database"; a server can be in several groups. Groups
+are used in filters, schedules, reports, lists of packages not to update and group-based access.
+
+## Software inventory
+
+The **Software Inventory** page shows the server software recognized from packages (399 products): runtimes, web and
+application servers, databases, message queues, mail, DNS and network services, VPN, identity, monitoring, security
+tools, containers and virtualization, storage and backup, CI/CD, hosting panels and system tools.
+
+- Installed and **running** services are told apart (systemd, OpenRC, Windows services).
+- **Compare servers** shows the software of two servers side by side; **Change history** lists installed, removed and
+  changed software.
+- Products installed outside the package manager, such as cPanel, Plesk, DirectAdmin, LiteSpeed, CSF, IIS and SQL
+  Server, are detected by the agent itself.
+- Applications installed per site (WordPress sites, Laravel etc.) do not appear in the package inventory.
+
+## End of life (EOL)
+
+The support calendars of operating systems and software are updated once a day from endoflife.date (offline: the
+built-in calendar, 127 products). Packages the distribution keeps maintaining with security updates (e.g. Ubuntu's
+PHP) are marked **Maintained by the distribution** and raise no warning. The warning period is 90 days by default.
+
+## Server standards and deviations
+
+On **Compliance & Audit → Compliance Policies → Server Standards**, rules are defined for all servers or a group:
+*must be installed*, *must not be installed*, *allowed release series*, *minimum version*, *must be running*. Version
+rules are compared with the distribution's full package version, so backported security fixes produce no false
+deviations. New deviations are notified and a matching update is suggested.
+
+## Watched packages
+
+Important packages such as nginx or mariadb are watched with the star; the dashboard shows on how many servers and in
+which versions they are installed, and their vulnerabilities.

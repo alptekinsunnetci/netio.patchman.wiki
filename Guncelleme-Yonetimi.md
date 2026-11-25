@@ -1,5 +1,7 @@
 # Güncelleme Yönetimi
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Update-Management]]
+
 ## Güncelleme işleri
 
 Panelden başlatılan her işlem bir iştir: **güvenlik güncellemeleri**, **tüm güncellemeler**, **seçili paketler**, **servisleri yeniden başlat**, **sunucuyu yeniden başlat**, **envanteri yenile**. İşler ajanın bir sonraki bağlantısında (varsayılan en geç bir dakika) çalışır; iş sayfasında komut çıktısı ve çıkış kodu görünür.

@@ -1,5 +1,7 @@
 # Yedekleme ve Sürüm Yükseltme
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Backup-and-Upgrades]]
+
 ## Yeni sürüme geçme
 
 ```sh

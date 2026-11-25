@@ -1,5 +1,7 @@
 # Kaynak İzleme ve Sağlık Kontrolleri
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Resource-Monitoring-and-Health-Checks]]
+
 ## Kaynak izleme
 
 Ajanlar belirli aralıkla (varsayılan 5 dakika) **işlemci kullanımı**, yük ortalaması, **bellek**, **takas alanı** ve tüm yerel **disklerin** doluluğunu kendiliğinden bildirir. Bunun için hiçbir kontrol tanımlamak gerekmez. Ajan 1.0.2 veya sonrası gerekir.

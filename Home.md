@@ -1,68 +1,80 @@
 # netio.patchman
 
-🇹🇷 **Türkçe** · 🇬🇧 [[English]] · [Canlı demo](https://alptekinsunnetci.github.io/netio.patchman/demo/tr/dashboard.html)
+🇬🇧 **English** · 🇹🇷 [[Türkçe|Ana-Sayfa]] · [Live demo](https://alptekinsunnetci.github.io/netio.patchman/demo/en/dashboard.html)
 
-**Linux ve Windows sunucular için merkezi güvenlik, güncelleme ve izleme yönetimi**
+**Central security, update and monitoring management for Linux and Windows servers**
 
-netio.patchman, yüzlerce Linux ve Windows sunucunun güvenlik açıklarını, bekleyen güncellemelerini, yazılım envanterini ve kaynak kullanımını tek bir panelden yönetmek için geliştirilmiş, kendi sunucunuzda çalışan (self-hosted) bir platformdur. Arayüz Türkçe, İngilizce, Almanca ve Rusça kullanılabilir.
+netio.patchman is a self-hosted platform that manages the vulnerabilities, pending updates, software inventory and
+resource usage of hundreds of Linux and Windows servers from one dashboard. The interface is available in English,
+German, Russian and Turkish. Every page of this wiki exists in English and Turkish; the flags at the top of each page
+switch the language.
 
-![Gösterge paneli](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/dashboard.png)
+![Dashboard](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/dashboard.png)
 
 > [!WARNING]
-> Yazılım olduğu gibi sunulur. Kullanımından doğan tüm risk kullanıcıya aittir; güncellemeleri önce test sunucularında deneyin ve düzenli yedek alın. Ayrıntılar README'deki [Sorumluluk reddi](https://github.com/alptekinsunnetci/netio.patchman/blob/main/README.tr.md#sorumluluk-reddi) bölümündedir.
+> The software is provided as is. All risk from using it lies with the user; try updates on test servers first and
+> take regular backups. Details are in the [Disclaimer](https://github.com/alptekinsunnetci/netio.patchman#disclaimer)
+> section of the README.
 
-## Neler yapar?
+## What it does
 
-- **Güvenlik açığı taraması:** Kurulu paket sürümleri OSV.dev'deki dağıtım güvenlik verileriyle, Windows güncellemeleri Microsoft Security Update Guide ile eşleştirilir. CISA KEV ve FIRST EPSS ile önceliklendirilir.
-- **Merkezi güncelleme:** Tek sunucuda, seçili sunucularda veya tüm filoda güvenlik güncellemeleri, tüm güncellemeler ya da seçili paketler. Ön izleme (dry-run), zamanlanmış bakım pencereleri, kademeli (canary) güncellemeler ve snapshot olmadan geri dönüş.
-- **Kaynak izleme:** İşlemci, bellek, takas alanı ve disk kullanımı; 30 günlük grafikler ve otomatik uyarı sınırları.
-- **Yazılım envanteri:** 399 sunucu yazılımı tanınır; destek bitiş (EOL) takibi, sunucu standartları ve sapma raporu.
-- **Uyum ve denetim:** Tek raporlama motoru, ortak kanıt deposu, dört değerlendirme çerçevesi, sürümler ve PDF / CSV / JSON dışa aktarma ([[Uyum ve Denetim|Uyum-ve-Denetim]]).
-- **Güvenlik puanı, bildirim kanalları** (Slack, Teams, Telegram, webhook, Jira, ServiceNow, GLPI, Zabbix), **REST API** ve **Prometheus** metrikleri.
+- **Vulnerability scanning:** Installed package versions are matched with the distributions' security data on OSV.dev,
+  Windows updates with the Microsoft Security Update Guide. CISA KEV and FIRST EPSS set the priorities.
+- **Central updates:** Security updates, all updates or selected packages on one server, on selected servers or on the
+  whole fleet. Preview (dry-run), scheduled maintenance windows, rolling (canary) updates and rollback without snapshots.
+- **Resource monitoring:** CPU, memory, swap and disk usage; 30-day charts and automatic warning limits.
+- **Software inventory:** 399 server products are recognized; end-of-life (EOL) tracking, server standards and a
+  deviation report.
+- **Compliance & audit:** One reporting engine, a shared evidence repository, four assessment frameworks, versions and
+  PDF / CSV / JSON exports ([[Compliance and Audit|Compliance-and-Audit]]).
+- **Security scores, notification channels** (Slack, Teams, Telegram, webhook, Jira, ServiceNow, GLPI, Zabbix), a
+  **REST API** and **Prometheus** metrics.
 
-## Nasıl çalışır?
+## How it works
 
 ```
-Ajan ──(HTTPS, ajan bağlanır)──▶ Merkezi sunucu ──▶ OSV.dev / CISA KEV / EPSS / MSRC
-  ▲                                   │
-  └────────── işler, ayarlar ◀────────┘          Tarayıcı ──▶ Panel
+Agent ──(HTTPS, the agent connects)──▶ Central server ──▶ OSV.dev / CISA KEV / EPSS / MSRC
+  ▲                                        │
+  └──────────── jobs, settings ◀───────────┘          Browser ──▶ Dashboard
 ```
 
-Ajan yönetilen sunucuda port açmaz. Belirli aralıklarla merkezi sunucuya bağlanır, envanteri gönderir ve sıradaki işleri alır. Merkezi sunucu Docker Compose ile PostgreSQL (veya SQLite) üzerinde çalışır.
+The agent opens no port on the managed server. It connects to the central server at regular intervals, sends its
+inventory and picks up pending jobs. The central server runs with Docker Compose on PostgreSQL (or SQLite).
 
-## Başlarken
+## Getting started
 
-1. [[Kurulum]]: Merkezi sunucuyu Docker Compose ile kurun.
-2. [[Ajan Kurulumu|Ajan-Kurulumu]]: Linux ve Windows sunuculara ajanı kurun.
-3. [[Güvenlik Açıkları|Guvenlik-Aciklari]] ve [[Güncelleme Yönetimi|Guncelleme-Yonetimi]]: Açıkları önceliklendirip güncellemeleri uygulayın.
+1. [[Installation]]: install the central server with Docker Compose.
+2. [[Agent Installation|Agent-Installation]]: install the agent on Linux and Windows servers.
+3. [[Vulnerabilities]] and [[Update Management|Update-Management]]: prioritize the vulnerabilities and apply updates.
 
-## Desteklenen sistemler
+## Supported systems
 
-| Sistem | Envanter ve güncelleme | Güvenlik açığı taraması |
+| System | Inventory and updates | Vulnerability scanning |
 |---|---|---|
-| Debian, Ubuntu ve türevleri (Mint, Pop!_OS, Raspberry Pi OS vb.) | apt | ✓ |
+| Debian, Ubuntu and derivatives (Mint, Pop!_OS, Raspberry Pi OS etc.) | apt | ✓ |
 | AlmaLinux, Rocky Linux, Red Hat Enterprise Linux, Oracle Linux, CloudLinux | dnf / yum | ✓ |
-| CentOS 7, CloudLinux 7, Oracle Linux 7 | yum | ✓ (Red Hat 7 ve TuxCare ELS verileriyle) |
+| CentOS 7, CloudLinux 7, Oracle Linux 7 | yum | ✓ (with Red Hat 7 and TuxCare ELS data) |
 | SUSE Linux Enterprise, openSUSE Leap | zypper | ✓ |
 | Alpine Linux | apk | ✓ |
-| CentOS Stream, Amazon Linux, Fedora ve diğerleri | ✓ | — |
-| Windows Server 2016-2025, Windows 10 ve 11 (x64) | Windows Update | ✓ |
+| CentOS Stream, Amazon Linux, Fedora and others | ✓ | — |
+| Windows Server 2016-2025, Windows 10 and 11 (x64) | Windows Update | ✓ |
 
-Ayrıntılı liste ve dağıtım eşlemeleri için [README](https://github.com/alptekinsunnetci/netio.patchman/blob/main/README.tr.md)'deki **Desteklenen sistemler** bölümüne bakın.
+The full list and the distribution mappings are in the **Supported systems** section of the
+[README](https://github.com/alptekinsunnetci/netio.patchman#readme).
 
-## Belgeler
+## Documentation
 
-| Belge | İçerik |
+| Document | Contents |
 |---|---|
-| [README (Türkçe)](https://github.com/alptekinsunnetci/netio.patchman/blob/main/README.tr.md) · [English](https://github.com/alptekinsunnetci/netio.patchman#readme) | Özellikler, hızlı kurulum, yapılandırma |
-| [docs/mimari-ve-guvenlik.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/mimari-ve-guvenlik.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/architecture-and-security.md) | Mimari, güven sınırları, tehdit modeli, sıkılaştırma listesi |
-| [docs/kurulum.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kurulum.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/installation.md) | Kurulum ve işletim kılavuzu |
-| [docs/kullanim.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kullanim.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.md) | Kullanım kılavuzu |
-| [docs/api.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/api.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/api.en.md) | REST API, Prometheus, entegrasyonlar |
+| [README](https://github.com/alptekinsunnetci/netio.patchman#readme) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/README.tr.md) | Features, quick installation, configuration |
+| [Architecture and security model](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/architecture-and-security.md) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/mimari-ve-guvenlik.md) | Architecture, trust boundaries, threat model, hardening checklist |
+| [Installation and operations guide](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/installation.md) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kurulum.md) | Production setup, agents, backups, upgrades |
+| [User guide](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.md) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kullanim.md) | Every page of the dashboard |
+| [REST API and Prometheus](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/api.en.md) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/api.md) | REST API, Prometheus, integrations |
 
-## Katkı ve iletişim
+## Contributing and contact
 
-- **Canlı demo:** Hiçbir şey kurmadan paneli örnek verilerle deneyin: [Türkçe](https://alptekinsunnetci.github.io/netio.patchman/demo/tr/dashboard.html) · [English](https://alptekinsunnetci.github.io/netio.patchman/demo/en/dashboard.html).
-- **Katkı:** [Katkı rehberi](https://github.com/alptekinsunnetci/netio.patchman/blob/main/CONTRIBUTING.tr.md) (geliştirme ortamı, testler, CI, kurallar) · [yeni başlayanlar için konular](https://github.com/alptekinsunnetci/netio.patchman/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [özellik isteği](https://github.com/alptekinsunnetci/netio.patchman/issues/new?template=feature_request.yml).
-- **Güvenlik açığı bildirimi:** Herkese açık bir konu açmadan özel olarak bildirin: [güvenlik politikası](https://github.com/alptekinsunnetci/netio.patchman/blob/main/SECURITY.md#türkçe-özet).
-- [Davranış kuralları](https://github.com/alptekinsunnetci/netio.patchman/blob/main/CODE_OF_CONDUCT.md#davranış-kuralları) · [Sürümler](https://github.com/alptekinsunnetci/netio.patchman/releases)
+- **Live demo:** try the dashboard with sample data, nothing to install: [English](https://alptekinsunnetci.github.io/netio.patchman/demo/en/dashboard.html) · [Türkçe](https://alptekinsunnetci.github.io/netio.patchman/demo/tr/dashboard.html).
+- **Contributing:** [contributor guide](https://github.com/alptekinsunnetci/netio.patchman/blob/main/CONTRIBUTING.md) (development environment, tests, CI, rules) · [good first issues](https://github.com/alptekinsunnetci/netio.patchman/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [feature request](https://github.com/alptekinsunnetci/netio.patchman/issues/new?template=feature_request.yml).
+- **Reporting a vulnerability:** report it privately, not in a public issue: [security policy](https://github.com/alptekinsunnetci/netio.patchman/blob/main/SECURITY.md).
+- [Code of conduct](https://github.com/alptekinsunnetci/netio.patchman/blob/main/CODE_OF_CONDUCT.md) · [Releases](https://github.com/alptekinsunnetci/netio.patchman/releases)

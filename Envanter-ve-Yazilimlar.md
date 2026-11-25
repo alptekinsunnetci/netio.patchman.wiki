@@ -1,5 +1,7 @@
 # Envanter ve Yazılımlar
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Inventory-and-Software]]
+
 ## Sunucu envanteri
 
 **Sunucu Envanteri** sayfası her sunucunun işletim sistemini, durumunu, kaynak kullanımını, güvenlik puanını, açık sayılarını ve bekleyen güncellemelerini gösterir. Liste durum, işletim sistemi, platform (sanal/fiziksel), grup ve puana göre süzülebilir; CSV olarak indirilebilir. Seçili sunucularda toplu güncelleme başlatılabilir.

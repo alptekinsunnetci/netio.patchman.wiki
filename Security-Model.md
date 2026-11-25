@@ -1,0 +1,38 @@
+# Security Model
+
+🇬🇧 **English** · 🇹🇷 [[Türkçe|Guvenlik-Modeli]]
+
+This page is a short summary. Components, data flows, trust boundaries, the threat model and a hardening checklist:
+**[Architecture and security model](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/architecture-and-security.md)** · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/mimari-ve-guvenlik.md)
+
+## Agent
+
+- The agent opens no port; it connects to the central server over HTTPS.
+- Jobs run fixed package manager commands without a shell; package names are validated on the server and on the agent.
+- The dashboard cannot send a command line to the agent. Custom checks are only root-owned scripts the server's
+  administrator put into the `health.d` folder.
+- With `PATCHMAN_REMOTE_UPDATES=false` a server only sends its inventory and runs no jobs.
+- When the agent updates itself, it checks the SHA-256 hash of the downloaded file and keeps the previous version.
+
+## Server
+
+- Session tokens, enrollment tokens, agent secrets and API keys are stored only as SHA-256 hashes.
+- Every form submission passes a CSRF token and an Origin/Referer check; the Content Security Policy (CSP) blocks inline
+  scripts.
+- Roles: **Administrator** > **Operator** > **Viewer**. Operators and viewers can be limited to certain groups.
+- Two-factor authentication (TOTP) and one-time recovery codes; an administrator can make it mandatory for all users.
+- Failed sign-ins and wrong API keys are rate-limited per IP.
+- Critical actions are written to the audit log with user and IP address.
+
+## Data
+
+- The database password is generated randomly at the first installation and no port is published for it.
+- Secrets (SMTP password, channel tokens) are never shown in full in the dashboard and are removed from error messages.
+- Outbound connections go only to the security data sources (OSV.dev, CISA, FIRST, Microsoft, endoflife.date) and the
+  optional version check; all of them can be turned off.
+
+## Reporting a vulnerability
+
+If you found a vulnerability, do not open a public issue; report it privately through GitHub:
+[Report a vulnerability](https://github.com/alptekinsunnetci/netio.patchman/security/advisories/new). Supported
+versions, scope and process: [security policy](https://github.com/alptekinsunnetci/netio.patchman/blob/main/SECURITY.md).

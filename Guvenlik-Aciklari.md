@@ -1,5 +1,7 @@
 # Güvenlik Açıkları
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Vulnerabilities]]
+
 ## Nasıl tespit edilir?
 
 - **Linux:** Kurulu paket sürümleri [OSV.dev](https://osv.dev) üzerinden dağıtımların resmî güvenlik verileriyle eşleştirilir. Debian, Ubuntu ve Alpine'de kaynak paket, RPM dağıtımlarında epoch'lu ikili paket sürümü kullanılır.

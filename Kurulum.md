@@ -1,5 +1,7 @@
 # Kurulum
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Installation]]
+
 Merkezi sunucu Docker Compose ile kurulur. Compose dosyası uygulamayı ve bir PostgreSQL 17 veritabanını birlikte çalıştırır.
 
 ## Gereksinimler

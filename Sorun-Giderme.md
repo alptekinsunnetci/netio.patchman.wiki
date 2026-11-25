@@ -1,5 +1,7 @@
 # Sorun Giderme
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Troubleshooting]]
+
 ## Sunucu listede görünmüyor
 
 1. Ajan hizmetinin çalıştığını kontrol edin: `systemctl status netio-patchman-agent` (Windows: `Get-Service netio-patchman-agent`).

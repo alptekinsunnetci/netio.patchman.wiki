@@ -1,5 +1,7 @@
 # Bildirimler ve Entegrasyonlar
 
+🇹🇷 **Türkçe** · 🇬🇧 [[English|Notifications-and-Integrations]]
+
 ## Bildirim merkezi ve e-posta
 
 Bildirim merkezi yeni açıkları, ajan bağlantı durumunu, iş sonuçlarını, SLA'sı dolan bulguları, destek bitişlerini, kaynak uyarılarını ve sistem olaylarını gösterir. E-posta bildirimleri **Sistem Ayarları → Genel → E-posta** bölümünden ayarlanır (en düşük önem derecesi, özet eşiği, alıcılar). SMTP sunucusu **Sunucu yapılandırması** sayfasındadır.
