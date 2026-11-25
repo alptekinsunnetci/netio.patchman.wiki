@@ -24,3 +24,7 @@ Bu sayfa kısa bir özettir. Bileşenler, veri akışları, güven sınırları,
 - Veritabanı parolası ilk kurulumda rastgele üretilir ve dışarıya port açılmaz.
 - Gizli bilgiler (SMTP parolası, kanal anahtarları) panelde tam olarak gösterilmez, hata mesajlarından çıkarılır.
 - Yalnızca güvenlik verisi kaynaklarına (OSV.dev, CISA, FIRST, Microsoft, endoflife.date) ve isteğe bağlı sürüm denetimine çıkış yapılır; hepsi kapatılabilir.
+
+## Güvenlik açığı bildirimi
+
+Bir güvenlik açığı bulduysanız herkese açık bir konu (issue) açmayın; GitHub üzerinden özel olarak bildirin: [Report a vulnerability](https://github.com/alptekinsunnetci/netio.patchman/security/advisories/new). Desteklenen sürümler, kapsam ve süreç: [güvenlik politikası](https://github.com/alptekinsunnetci/netio.patchman/blob/main/SECURITY.md#türkçe-özet).

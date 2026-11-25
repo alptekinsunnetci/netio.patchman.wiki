@@ -31,6 +31,6 @@ Sıra: resmî CVE kaydından hesaplanan CVSS v3 → dağıtımın CVSS v3 puanı
 
 Her sunucu, grup ve filo için 0-100 puan (yüksek = iyi). Kesintiler: açık CVE'ler (önem derecesi, KEV, EPSS ve SLA'ya göre; bir CVE yalnızca bir kez, en yüksek ölçütle), desteği bitmiş işletim sistemi ve yazılımlar, bir açığa bağlanmamış güvenlik güncellemeleri. Ağırlıklar **Sistem Ayarları → Güvenlik skoru** sayfasından değiştirilir.
 
-## Uyumluluk raporu
+## Uyum ve denetim raporları
 
-**Uyumluluk Raporu** sayfası seçilen dönem ve grup için yazdırılabilir (PDF) bir özet üretir: açık sayıları, tespit ve kapatılan bulgular, ortalama kapatma süresi, KEV açıkları, SLA'sı dolanlar, sunucu durumu, kabul edilen riskler ve güncelleme işleri. ISO 27001 ve KVKK denetimlerinde kanıt olarak kullanılabilir.
+Denetimler için raporlar **Uyum ve Denetim** bölümünde üretilir: bir veya birden çok değerlendirme çerçevesi, ortak ve özet zinciriyle korunan bir kanıt deposu, sürümler, manuel incelemeler ve PDF / CSV / JSON dışa aktarma. Raporlar teknik kanıtlara dayanır; sertifika veya uygunluk beyanı değildir. Ayrıntılar: [[Uyum ve Denetim|Uyum-ve-Denetim]].

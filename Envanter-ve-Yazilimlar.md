@@ -27,7 +27,7 @@ Sunucular "Üretim", "Test", "Veritabanı" gibi gruplara ayrılır; bir sunucu b
 
 ## Sunucu standartları ve sapma
 
-**Sunucu Standartları** sayfasında tüm sunucular veya bir grup için kurallar tanımlanır: *kurulu olmalı*, *kurulu olmamalı*, *izin verilen sürüm serileri*, *en düşük sürüm*, *çalışıyor olmalı*. Sürüm kuralları dağıtımın tam paket sürümüyle karşılaştırılır, böylece geri taşınan güvenlik yamaları yanlış sapma üretmez. Yeni sapmalar bildirilir, uygun güncelleme önerilir.
+**Uyum ve Denetim → Uyum Politikaları → Sunucu Standartları** sayfasında tüm sunucular veya bir grup için kurallar tanımlanır: *kurulu olmalı*, *kurulu olmamalı*, *izin verilen sürüm serileri*, *en düşük sürüm*, *çalışıyor olmalı*. Sürüm kuralları dağıtımın tam paket sürümüyle karşılaştırılır, böylece geri taşınan güvenlik yamaları yanlış sapma üretmez. Yeni sapmalar bildirilir, uygun güncelleme önerilir.
 
 ## Takip edilen paketler
 
