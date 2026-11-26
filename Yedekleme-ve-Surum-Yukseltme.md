@@ -22,7 +22,7 @@ echo "COMPOSE_PROFILES=updater" >> .env
 docker compose up -d --build
 ```
 
-Ardından **Sistem Ayarları → Sunucu yapılandırması → Ürün sürümü → Şimdi güncelle**: güncelleyici `git pull --ff-only`, yedek, derleme, yeniden başlatma ve sağlık denetimini yapar. Güncelleyici Docker soketine eriştiği için yalnızca gerekiyorsa açın.
+Ardından **Sistem Ayarları → Sunucu yapılandırması → Ürün sürümü → Şimdi güncelle**: güncelleyici `git pull --ff-only`, yedek, derleme, yeniden başlatma ve sağlık denetimini yapar. Panel adımları, geçen süreyi ve çıktıyı canlı gösterir. Yöneticiler diğer sayfalarda da o anki adımı görür. Sunucu yeniden başlarken panel kısa bir süre erişilemez; sayfa bitince kendiliğinden yenilenir ve sonucu gösterir. Güncelleyici Docker soketine eriştiği için yalnızca gerekiyorsa açın.
 
 ## Yedekleme
 

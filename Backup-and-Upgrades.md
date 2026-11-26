@@ -23,7 +23,9 @@ docker compose up -d --build
 ```
 
 Then **Settings → Server configuration → Product version → Update now**: the updater runs `git pull --ff-only`, a
-backup, the build, the restart and a health check. The updater has access to the Docker socket, so turn it on only if
+backup, the build, the restart and a health check. The panel shows the steps, the elapsed time and the output live,
+and administrators see the current step on every other page too. The panel is out of reach for a short time while the
+server restarts; the page reloads by itself when the work is done and shows the result. The updater has access to the Docker socket, so turn it on only if
 you need it.
 
 ## Backups
