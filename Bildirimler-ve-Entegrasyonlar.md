@@ -6,6 +6,8 @@
 
 Bildirim merkezi yeni açıkları, ajan bağlantı durumunu, iş sonuçlarını, SLA'sı dolan bulguları, destek bitişlerini, kaynak uyarılarını ve sistem olaylarını gösterir. E-posta bildirimleri **Sistem Ayarları → Genel → E-posta** bölümünden ayarlanır (en düşük önem derecesi, özet eşiği, alıcılar). SMTP sunucusu **Sunucu yapılandırması** sayfasındadır.
 
+**Yönetim özeti:** Aynı alıcılara haftalık (pazartesi 08:00) veya aylık (ayın 1'i, 08:00) PDF raporlu e-posta: güvenlik puanı, açık kritik/yüksek ve KEV CVE'leri, SLA aşımları, açılan ve giderilen bulgular, ortalama giderme süresi, güncelleme işlerinin sonuçları ve en riskli 10 sunucu; dönem başıyla karşılaştırmalı. **E-posta bildirimleri → Yönetim özeti** ile açılır; sayfanın altındaki panel özeti hemen gönderir veya PDF'i indirir.
+
 ## Bildirim kanalları
 
 **Sistem Ayarları → Bildirim kanalları** sayfasından eklenir:
@@ -20,8 +22,13 @@ Bildirim merkezi yeni açıkları, ajan bağlantı durumunu, iş sonuçlarını,
 | ServiceNow | Örnek adresi, kullanıcı, parola, tablo (varsayılan `incident`) |
 | GLPI | REST API adresi, kullanıcı anahtarı, App-Token |
 | Zabbix (trapper) | Zabbix sunucusu, host adı, öğe anahtarı |
+| Syslog (SIEM) | Syslog sunucusu (`adres:port`), aktarım TLS (6514), TCP veya UDP (514), biçim RFC 5424 + JSON ya da CEF, isteğe bağlı özel sertifika yetkilisi |
 
 Her kanal en düşük seviyeye (bilgi, uyarı, kritik) veya seçilen **olaylara** abone olur: kritik CVE, KEV, EOL, güncelleme başladı/başarılı/başarısız, geri dönüş, yeniden başlatma, sağlık ve kaynak uyarıları, SLA, puan, çevrimdışı sunucu, standart sapması, kademeli dağıtım, yazılım değişikliği. Başarısız gönderimler 5 sn, 30 sn ve 2 dk sonra yeniden denenir; kanal sayfasında teslimat geçmişi tutulur ve başarısız bir teslimat yeniden gönderilebilir.
+
+### Syslog ve SIEM
+
+Syslog kanalları bildirimleri RFC 5424 mesajı olarak (TCP ve TLS'de RFC 6587 uzunluk önekiyle) Splunk, QRadar, Wazuh, Graylog, Elastic veya rsyslog'a gönderir. **Denetim kayıtlarını da gönder** seçilirse her denetim kaydı (oturum açma, ayar değişikliği, başlatılan iş) `log audit` tesisiyle ayrıca iletilir. SIEM güvenilir bir ağda değilse TLS kullanın.
 
 ### Webhook imzası
 

@@ -11,7 +11,7 @@ vulnerability counts and pending updates. The list can be filtered by state, ope
 ![Server inventory](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/servers.png)
 
 Tabs of the server page: **Vulnerabilities**, **Pending Updates**, **Installed Packages**, **Watched**, **Software**,
-**Containers**, **Health**, **Job History**, **System Information**.
+**Containers**, **Applications**, **Health**, **Job History**, **System Information**.
 
 ## Containers
 
@@ -21,6 +21,30 @@ The **Containers** tab groups containers by image with the image's vulnerabiliti
 containers and never follows a symbolic link out of one. Container findings are kept apart: they do not count in the
 security score, SLAs, notifications or compliance reports; they are fixed by rebuilding the image. Turn it off with
 `PATCHMAN_CONTAINERS=false` in `agent.env`.
+
+On Kubernetes nodes with containerd or CRI-O, the agent (1.3.0 or later) finds the pod containers with `crictl`
+(installed on the node); if `crictl`'s own configuration reaches no runtime, the known sockets of k3s/RKE2, MicroK8s,
+containerd and CRI-O are tried.
+
+## Application dependencies
+
+The agent (1.3.0 or later) searches the application directories for lock files and installed packages of language
+package managers, Go binaries and Java archives:
+
+| Ecosystem | Files |
+|---|---|
+| npm | `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml` |
+| PyPI | `poetry.lock`, `Pipfile.lock`, `requirements*.txt` (`==` pins), `site-packages`/`dist-packages` |
+| Composer | `composer.lock`, `vendor/composer/installed.json` |
+| RubyGems, crates.io, NuGet | `Gemfile.lock`, `Cargo.lock`, `packages.lock.json`, `*.deps.json` |
+| Go, Maven | modules in Go binaries, `pom.properties` in `.jar`/`.war`/`.ear` |
+
+The libraries are matched with OSV and shown on the **Applications** tab, apart from the server's own findings (no
+score, SLA, notifications or compliance). The search runs in the background at most every 6 hours, only reads files,
+skips `node_modules`, `.git` and caches and never follows symbolic links or crosses into another file system. Default
+directories: `/var/www`, `/srv`, `/opt`, `/home`, `/usr/local/{bin,lib,share}` (Windows: `C:\inetpub`,
+`C:\ProgramData`); `PATCHMAN_APP_PATHS` in `agent.env` replaces them, `PATCHMAN_APPS=false` turns the search off. API:
+`GET /api/v1/hosts/{id}/applications`.
 
 ## SBOM export
 

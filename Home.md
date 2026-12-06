@@ -27,11 +27,16 @@ switch the language.
   deviation report.
 - **Compliance & audit:** One reporting engine, a shared evidence repository, four assessment frameworks, versions and
   PDF / CSV / JSON exports ([[Compliance and Audit|Compliance-and-Audit]]).
-- **Containers and SBOM:** The images of running Docker and Podman containers are scanned for vulnerabilities; a
-  server's packages are exported as CycloneDX or SPDX ([[Inventory and Software|Inventory-and-Software]]).
+- **Containers, applications and SBOM:** The images of running Docker, Podman and Kubernetes (containerd, CRI-O)
+  containers and the libraries applications bring with them (npm, PyPI, Composer, Maven, Go, RubyGems, crates.io,
+  NuGet) are scanned for vulnerabilities; a server's packages are exported as CycloneDX or SPDX
+  ([[Inventory and Software|Inventory-and-Software]]).
+- **Offline (air-gapped) mode:** Vulnerability data is downloaded once on a machine with internet access and imported
+  by the server ([[Installation|Installation]]).
 - **Sign-in:** Local accounts, single sign-on (OpenID Connect) and LDAP/Active Directory with group mappings;
   two-step verification with an authenticator app or passkeys ([[Security Model|Security-Model]]).
-- **Security scores, notification channels** (Slack, Teams, Telegram, webhook, Jira, ServiceNow, GLPI, Zabbix), a
+- **Security scores, notification channels** (Slack, Teams, Telegram, webhook, Jira, ServiceNow, GLPI, Zabbix, syslog/SIEM),
+  weekly or monthly **management summaries** with a PDF report, a
   **REST API** and **Prometheus** metrics.
 
 ## How it works

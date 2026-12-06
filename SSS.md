@@ -12,7 +12,7 @@ Yüzlerce sunucu için tasarlanmıştır. 100 sunucuya kadar 1 çekirdek, 1 GB b
 Hayır. Güncellemeler yalnızca panelden, zamanlanmış bir kuraldan veya API'den başlatıldığında kurulur. Zamanlanmış güncellemeler, açıkça seçilmedikçe sunucuyu yeniden başlatmaz.
 
 **İnternet erişimi olmayan bir ortamda çalışır mı?**
-Evet. Ajanlar çevrimdışı kurulabilir, veri kaynakları iç ağdaki yansılara yönlendirilebilir veya kapatılabilir; panel dış kaynak (CDN, yazı tipi) kullanmaz. Bkz. kurulum kılavuzu 8. bölüm.
+Evet. Ajanlar çevrimdışı kurulabilir; çevrimdışı modda (1.3.0 ve sonrası) sunucu, başka bir makinede indirilip kopyalanan OSV arşivleri, KEV kataloğu ve EPSS verisiyle eşleştirme yapar; veri kaynakları iç ağdaki yansılara da yönlendirilebilir. Panel dış kaynak (CDN, yazı tipi) kullanmaz. Bkz. kurulum kılavuzu 8. bölüm.
 
 **Windows sunucular destekleniyor mu?**
 Evet: Windows Server 2016-2025 ve Windows 10/11. Windows Update güncellemeleri, KB'lerin düzelttiği CVE'ler, kurulu programlar, winget güncellemeleri ve kaynak izleme desteklenir.

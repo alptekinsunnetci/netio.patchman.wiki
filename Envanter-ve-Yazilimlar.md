@@ -8,11 +8,27 @@
 
 ![Sunucu envanteri](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/servers.png)
 
-Sunucu sayfasındaki sekmeler: **Güvenlik Açıkları**, **Bekleyen Güncellemeler**, **Kurulu Paketler**, **Takip Edilenler**, **Yazılımlar**, **Konteynerler**, **Sağlık**, **İşlem Geçmişi**, **Sistem Bilgisi**.
+Sunucu sayfasındaki sekmeler: **Güvenlik Açıkları**, **Bekleyen Güncellemeler**, **Kurulu Paketler**, **Takip Edilenler**, **Yazılımlar**, **Konteynerler**, **Uygulamalar**, **Sağlık**, **İşlem Geçmişi**, **Sistem Bilgisi**.
 
 ## Konteynerler
 
 Docker veya Podman çalışan Linux sunucularda ajan (1.2.0 ve sonrası), çalışan her konteynerin imajındaki işletim sistemini ve paket veritabanını (dpkg, distroless dahil; apk; rpm) okur, sunucu bunları bir sunucu gibi tarar. **Konteynerler** sekmesi konteynerleri imaja göre gruplar ve imajın açıklarını gösterir. Ajan konteynerlerin içinde hiçbir şey çalıştırmaz ve konteyner dışına çıkan sembolik bağlantıları izlemez. Konteyner bulguları ayrı tutulur: güvenlik puanına, SLA'lara, bildirimlere ve uyum raporlarına girmez; imaj yeniden oluşturularak giderilir. `agent.env` içinde `PATCHMAN_CONTAINERS=false` ile kapatılır.
+
+containerd veya CRI-O kullanan Kubernetes düğümlerinde ajan (1.3.0 ve sonrası) pod konteynerlerini `crictl` ile bulur (düğümde kurulu olmalıdır); `crictl`'in kendi yapılandırması bir çalışma ortamına ulaşmazsa k3s/RKE2, MicroK8s, containerd ve CRI-O'nun bilinen soketleri denenir.
+
+## Uygulama bağımlılıkları
+
+Ajan (1.3.0 ve sonrası) uygulama dizinlerinde dil paket yöneticilerinin kilit dosyalarını ve kurulu paketlerini, Go ikili dosyalarını ve Java arşivlerini arar:
+
+| Ekosistem | Dosyalar |
+|---|---|
+| npm | `package-lock.json`, `npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml` |
+| PyPI | `poetry.lock`, `Pipfile.lock`, `requirements*.txt` (`==` ile sabitlenenler), `site-packages`/`dist-packages` |
+| Composer | `composer.lock`, `vendor/composer/installed.json` |
+| RubyGems, crates.io, NuGet | `Gemfile.lock`, `Cargo.lock`, `packages.lock.json`, `*.deps.json` |
+| Go, Maven | Go ikili dosyalarındaki modüller, `.jar`/`.war`/`.ear` içindeki `pom.properties` |
+
+Kütüphaneler OSV ile eşleştirilir ve **Uygulamalar** sekmesinde, sunucunun kendi bulgularından ayrı gösterilir (puan, SLA, bildirim ve uyum dışında). Arama arka planda en fazla 6 saatte bir yapılır, yalnızca dosya okur, `node_modules`, `.git` ve önbellekleri atlar, sembolik bağlantıları izlemez ve başka bir dosya sistemine geçmez. Varsayılan dizinler: `/var/www`, `/srv`, `/opt`, `/home`, `/usr/local/{bin,lib,share}` (Windows: `C:\inetpub`, `C:\ProgramData`); `agent.env` içindeki `PATCHMAN_APP_PATHS` bunların yerine geçer, `PATCHMAN_APPS=false` aramayı kapatır. API: `GET /api/v1/hosts/{id}/applications`.
 
 ## SBOM dışa aktarma
 

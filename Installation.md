@@ -77,4 +77,21 @@ initial values. All options are described in [.env.example](https://github.com/a
 | `PATCHMAN_LOCALE` | Default language: `tr-TR`, `en-US`, `de-DE`, `ru-RU` |
 | `PATCHMAN_DATABASE_URL` | PostgreSQL address or `sqlite` |
 | `PATCHMAN_OSV_URL`, `PATCHMAN_KEV_URL`, `PATCHMAN_EPSS_URL`, `PATCHMAN_MSRC_URL`, `PATCHMAN_EOL_URL` | Data sources; `off` turns one off |
+| `PATCHMAN_OFFLINE` | Offline mode: match only against data imported from `/data/offline` (see below) |
 | `PATCHMAN_SMTP_*` | E-mail server |
+
+## Offline (air-gapped) mode
+
+Without internet access, turn on **Offline mode** under **Settings → Server configuration** (or `PATCHMAN_OFFLINE=true`).
+The server then sends no requests to OSV, CISA KEV, EPSS, Microsoft or endoflife.date and matches against imported data:
+
+```sh
+# on a machine with internet access (same version):
+netio-patchman-server offline-download -out ./offline -ecosystems "Debian,Ubuntu,npm"
+# on the server (Docker Compose):
+docker compose cp ./offline/. server:/data/offline
+```
+
+The panel shows the download command with the ecosystems your installation uses, the imported files and an
+**Import now** button. Refresh the data regularly (for example weekly). Details:
+[installation guide, section 8.1](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/installation.md#81-offline-mode).

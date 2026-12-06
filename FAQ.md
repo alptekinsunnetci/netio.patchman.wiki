@@ -13,8 +13,9 @@ No. Updates are installed only when started from the dashboard, by a scheduled r
 updates do not reboot the server unless that option is chosen explicitly.
 
 **Does it work without internet access?**
-Yes. Agents can be installed offline, the data sources can point to internal mirrors or be turned off, and the
-dashboard uses no external resources (CDNs, fonts). See section 8 of the
+Yes. Agents can be installed offline, and in offline mode (1.3.0 or later) the server matches vulnerabilities
+against OSV archives, the KEV catalog and EPSS data downloaded on another machine and copied over; the data sources can
+also point to internal mirrors. The dashboard uses no external resources (CDNs, fonts). See section 8 of the
 [installation guide](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/installation.md#8-networks-without-internet-access).
 
 **Are Windows servers supported?**

@@ -18,9 +18,10 @@ netio.patchman, yüzlerce Linux ve Windows sunucunun güvenlik açıklarını, b
 - **Kaynak izleme:** İşlemci, bellek, takas alanı ve disk kullanımı; 30 günlük grafikler ve otomatik uyarı sınırları.
 - **Yazılım envanteri:** 399 sunucu yazılımı tanınır; destek bitiş (EOL) takibi, sunucu standartları ve sapma raporu.
 - **Uyum ve denetim:** Tek raporlama motoru, ortak kanıt deposu, dört değerlendirme çerçevesi, sürümler ve PDF / CSV / JSON dışa aktarma ([[Uyum ve Denetim|Uyum-ve-Denetim]]).
-- **Konteynerler ve SBOM:** Çalışan Docker ve Podman konteynerlerinin imajları güvenlik açıklarına karşı taranır; sunucunun paketleri CycloneDX veya SPDX olarak dışa aktarılır ([[Envanter ve Yazılımlar|Envanter-ve-Yazilimlar]]).
+- **Konteynerler, uygulamalar ve SBOM:** Çalışan Docker, Podman ve Kubernetes (containerd, CRI-O) konteynerlerinin imajları ile uygulamaların beraberinde getirdiği kütüphaneler (npm, PyPI, Composer, Maven, Go, RubyGems, crates.io, NuGet) güvenlik açıklarına karşı taranır; sunucunun paketleri CycloneDX veya SPDX olarak dışa aktarılır ([[Envanter ve Yazılımlar|Envanter-ve-Yazilimlar]]).
+- **Çevrimdışı (air-gapped) mod:** Açık verisi internete çıkabilen bir makinede bir kez indirilir ve sunucu tarafından içe aktarılır ([[Kurulum|Kurulum]]).
 - **Oturum açma:** Yerel hesaplar, tek oturum açma (OpenID Connect) ve grup eşlemeli LDAP/Active Directory; doğrulama uygulaması veya geçiş anahtarlarıyla iki adımlı doğrulama ([[Güvenlik Modeli|Guvenlik-Modeli]]).
-- **Güvenlik puanı, bildirim kanalları** (Slack, Teams, Telegram, webhook, Jira, ServiceNow, GLPI, Zabbix), **REST API** ve **Prometheus** metrikleri.
+- **Güvenlik puanı, bildirim kanalları** (Slack, Teams, Telegram, webhook, Jira, ServiceNow, GLPI, Zabbix, syslog/SIEM), PDF raporlu haftalık veya aylık **yönetim özeti**, **REST API** ve **Prometheus** metrikleri.
 
 ## Nasıl çalışır?
 

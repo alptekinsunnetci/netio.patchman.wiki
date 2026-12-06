@@ -69,4 +69,18 @@ Ayarların çoğu panelden yapılır ve yeniden başlatma gerektirmez. `.env` do
 | `PATCHMAN_LOCALE` | Varsayılan dil: `tr-TR`, `en-US`, `de-DE`, `ru-RU` |
 | `PATCHMAN_DATABASE_URL` | PostgreSQL adresi veya `sqlite` |
 | `PATCHMAN_OSV_URL`, `PATCHMAN_KEV_URL`, `PATCHMAN_EPSS_URL`, `PATCHMAN_MSRC_URL`, `PATCHMAN_EOL_URL` | Veri kaynakları; `off` ile kapatılır |
+| `PATCHMAN_OFFLINE` | Çevrimdışı mod: yalnızca `/data/offline` klasöründen içe aktarılan veriyle eşleştirme (aşağıya bakın) |
 | `PATCHMAN_SMTP_*` | E-posta sunucusu |
+
+## Çevrimdışı (air-gapped) mod
+
+İnternet erişimi yoksa **Sistem Ayarları → Sunucu yapılandırması** sayfasında **Çevrimdışı mod**'u açın (ya da `PATCHMAN_OFFLINE=true`). Sunucu bu durumda OSV, CISA KEV, EPSS, Microsoft ve endoflife.date'e istek göndermez, içe aktarılan veriyle eşleştirir:
+
+```sh
+# internete çıkabilen bir makinede (aynı sürüm):
+netio-patchman-server offline-download -out ./offline -ecosystems "Debian,Ubuntu,npm"
+# sunucuda (Docker Compose):
+docker compose cp ./offline/. server:/data/offline
+```
+
+Panel, kurulumunuzun kullandığı ekosistemlerle indirme komutunu, içe aktarılan dosyaları ve **Şimdi içe aktar** düğmesini gösterir. Veriyi düzenli olarak (ör. haftada bir) yenileyin. Ayrıntılar: [kurulum kılavuzu, bölüm 8.1](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kurulum.md#81-çevrimdışı-mod).
