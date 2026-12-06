@@ -11,7 +11,23 @@ vulnerability counts and pending updates. The list can be filtered by state, ope
 ![Server inventory](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/servers.png)
 
 Tabs of the server page: **Vulnerabilities**, **Pending Updates**, **Installed Packages**, **Watched**, **Software**,
-**Health**, **Job History**, **System Information**.
+**Containers**, **Health**, **Job History**, **System Information**.
+
+## Containers
+
+On Linux servers running Docker or Podman, the agent (1.2.0 or later) reads the operating system and the package
+database (dpkg, also distroless; apk; rpm) of every running container's image and the server scans them like a host.
+The **Containers** tab groups containers by image with the image's vulnerabilities. The agent runs nothing inside
+containers and never follows a symbolic link out of one. Container findings are kept apart: they do not count in the
+security score, SLAs, notifications or compliance reports; they are fixed by rebuilding the image. Turn it off with
+`PATCHMAN_CONTAINERS=false` in `agent.env`.
+
+## SBOM export
+
+**SBOM (CycloneDX)** and **SBOM (SPDX)** on the **Installed Packages** tab download a server's packages as a software
+bill of materials with package URLs (purl): CycloneDX 1.6 also lists the server's vulnerabilities and their triage
+state, SPDX 2.3 the packages and their relationships. The same buttons on the **Server Inventory** page download a
+ZIP with one file per listed server; the API serves `GET /api/v1/hosts/{id}/sbom?format=cyclonedx|spdx`.
 
 ## Server groups
 

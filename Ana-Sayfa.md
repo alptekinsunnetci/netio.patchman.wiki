@@ -18,6 +18,8 @@ netio.patchman, yüzlerce Linux ve Windows sunucunun güvenlik açıklarını, b
 - **Kaynak izleme:** İşlemci, bellek, takas alanı ve disk kullanımı; 30 günlük grafikler ve otomatik uyarı sınırları.
 - **Yazılım envanteri:** 399 sunucu yazılımı tanınır; destek bitiş (EOL) takibi, sunucu standartları ve sapma raporu.
 - **Uyum ve denetim:** Tek raporlama motoru, ortak kanıt deposu, dört değerlendirme çerçevesi, sürümler ve PDF / CSV / JSON dışa aktarma ([[Uyum ve Denetim|Uyum-ve-Denetim]]).
+- **Konteynerler ve SBOM:** Çalışan Docker ve Podman konteynerlerinin imajları güvenlik açıklarına karşı taranır; sunucunun paketleri CycloneDX veya SPDX olarak dışa aktarılır ([[Envanter ve Yazılımlar|Envanter-ve-Yazilimlar]]).
+- **Oturum açma:** Yerel hesaplar, tek oturum açma (OpenID Connect) ve grup eşlemeli LDAP/Active Directory; doğrulama uygulaması veya geçiş anahtarlarıyla iki adımlı doğrulama ([[Güvenlik Modeli|Guvenlik-Modeli]]).
 - **Güvenlik puanı, bildirim kanalları** (Slack, Teams, Telegram, webhook, Jira, ServiceNow, GLPI, Zabbix), **REST API** ve **Prometheus** metrikleri.
 
 ## Nasıl çalışır?
@@ -57,7 +59,7 @@ Ayrıntılı liste ve dağıtım eşlemeleri için [README](https://github.com/a
 | [README (Türkçe)](https://github.com/alptekinsunnetci/netio.patchman/blob/main/README.tr.md) · [English](https://github.com/alptekinsunnetci/netio.patchman#readme) | Özellikler, hızlı kurulum, yapılandırma |
 | [docs/mimari-ve-guvenlik.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/mimari-ve-guvenlik.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/architecture-and-security.md) | Mimari, güven sınırları, tehdit modeli, sıkılaştırma listesi |
 | [docs/kurulum.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kurulum.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/installation.md) | Kurulum ve işletim kılavuzu |
-| [docs/kullanim.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kullanim.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.md) | Kullanım kılavuzu |
+| [docs/kullanim.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kullanim.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.md) · [Deutsch](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.de.md) · [Русский](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.ru.md) | Kullanım kılavuzu |
 | [docs/api.md](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/api.md) · [English](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/api.en.md) | REST API, Prometheus, entegrasyonlar |
 
 ## Katkı ve iletişim

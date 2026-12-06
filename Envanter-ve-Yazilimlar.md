@@ -8,7 +8,15 @@
 
 ![Sunucu envanteri](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/servers.png)
 
-Sunucu sayfasındaki sekmeler: **Güvenlik Açıkları**, **Bekleyen Güncellemeler**, **Kurulu Paketler**, **Takip Edilenler**, **Yazılımlar**, **Sağlık**, **İşlem Geçmişi**, **Sistem Bilgisi**.
+Sunucu sayfasındaki sekmeler: **Güvenlik Açıkları**, **Bekleyen Güncellemeler**, **Kurulu Paketler**, **Takip Edilenler**, **Yazılımlar**, **Konteynerler**, **Sağlık**, **İşlem Geçmişi**, **Sistem Bilgisi**.
+
+## Konteynerler
+
+Docker veya Podman çalışan Linux sunucularda ajan (1.2.0 ve sonrası), çalışan her konteynerin imajındaki işletim sistemini ve paket veritabanını (dpkg, distroless dahil; apk; rpm) okur, sunucu bunları bir sunucu gibi tarar. **Konteynerler** sekmesi konteynerleri imaja göre gruplar ve imajın açıklarını gösterir. Ajan konteynerlerin içinde hiçbir şey çalıştırmaz ve konteyner dışına çıkan sembolik bağlantıları izlemez. Konteyner bulguları ayrı tutulur: güvenlik puanına, SLA'lara, bildirimlere ve uyum raporlarına girmez; imaj yeniden oluşturularak giderilir. `agent.env` içinde `PATCHMAN_CONTAINERS=false` ile kapatılır.
+
+## SBOM dışa aktarma
+
+**Kurulu Paketler** sekmesindeki **SBOM (CycloneDX)** ve **SBOM (SPDX)** düğmeleri sunucunun paketlerini paket URL'leriyle (purl) yazılım malzeme listesi olarak indirir: CycloneDX 1.6 sunucunun açıklarını ve değerlendirme durumlarını da listeler, SPDX 2.3 paketleri ve ilişkilerini. **Sunucu Envanteri** sayfasındaki aynı düğmeler listelenen her sunucu için bir dosya içeren ZIP indirir; API `GET /api/v1/hosts/{id}/sbom?format=cyclonedx|spdx` ile sunar.
 
 ## Sunucu grupları
 

@@ -22,6 +22,8 @@ Authorization: Bearer npat_...
 | GET | `/api/v1/hosts/{id}/software` | Recognized software and services |
 | GET | `/api/v1/hosts/{id}/health` | Resource usage and state of the checks |
 | GET | `/api/v1/hosts/{id}/score` | Security score and its breakdown |
+| GET | `/api/v1/hosts/{id}/containers` | Running containers, their images and image vulnerabilities |
+| GET | `/api/v1/hosts/{id}/sbom` | SBOM (`format=cyclonedx` or `spdx`) |
 | POST | `/api/v1/hosts/{id}/jobs` | Start a job (key with write access) |
 | GET | `/api/v1/vulnerabilities` | Vulnerabilities in the fleet |
 | GET | `/api/v1/vulnerabilities/{cve}` | Vulnerability details |

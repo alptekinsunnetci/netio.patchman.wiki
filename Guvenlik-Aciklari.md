@@ -25,6 +25,10 @@ Sıra: resmî CVE kaydından hesaplanan CVSS v3 → dağıtımın CVSS v3 puanı
 | Hatalı tespit | Yanlış pozitif |
 | Çözüldü | Paket güncellenince kendiliğinden |
 
+## Risk kabul kuralları
+
+Tekrar eden kararlar **Risk kabul kuralları** sayfasında bir kez verilir: kural CVE'leri ve/veya paketleri (`CVE-2024-*`, `linux-*` gibi kalıplar), isteğe bağlı olarak bir sunucu grubunu ve en yüksek önem derecesini, durumu (Risk Kabul Edildi veya Hatalı Tespit), gerekçeyi ve süreyi belirtir. Elle karar verilmemiş tüm açık bulgulara, sonradan bulunanlar da dahil, uygulanır. Aktif olarak istismar edilen (KEV) açıklar kural açıkça dahil etmedikçe kapsam dışıdır. Duraklatılan kural yeni bulgu almaz; silinen kuralın işaretlediği bulgular yeniden açılır. Her değişiklik denetim kaydına yazılır.
+
 ## Düzeltme süreleri (SLA)
 
 Önem derecesine göre gün sayısı (varsayılan kritik 15, yüksek 30, orta 90, düşük 180). Süresi geçen bulgular işaretlenir, gösterge panelinde ve raporda yer alır, bildirim gönderilir.

@@ -31,6 +31,10 @@ PostgreSQL 17 from Compose by default. SQLite or an external PostgreSQL can be u
 **Which languages does the interface support?**
 English, German, Russian and Turkish. Every user chooses their own language.
 
+**Can users sign in with Active Directory or single sign-on?**
+Yes: OpenID Connect (Keycloak, Microsoft Entra ID, Okta, Authentik…) and LDAP/Active Directory, set up under
+**Settings → Sign-in**. Directory groups can set the role and the visible server groups. Local accounts keep working.
+
 **What is the license?**
 Apache License 2.0 + Commons Clause: you may use, change and distribute it, but you may not sell the software or a
 service based on it. Details are in the LICENSE file of the repository.

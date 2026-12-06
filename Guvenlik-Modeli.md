@@ -19,7 +19,8 @@ Bu sayfa kısa bir özettir. Bileşenler, veri akışları, güven sınırları,
 - Oturum anahtarları, kayıt anahtarları, ajan sırları ve API anahtarları yalnızca SHA-256 özetiyle saklanır.
 - Her form gönderimi CSRF anahtarı ve Origin/Referer denetiminden geçer; içerik güvenlik politikası (CSP) satır içi betikleri engeller.
 - Roller: **Yönetici** > **Operatör** > **İzleyici**. Operatör ve izleyiciler belirli gruplarla sınırlandırılabilir.
-- İki adımlı doğrulama (TOTP) ve tek kullanımlık kurtarma kodları; yönetici tüm kullanıcılar için zorunlu kılabilir.
+- Doğrulama uygulaması (TOTP) veya geçiş anahtarlarıyla (WebAuthn: telefon, FIDO2 güvenlik anahtarı, parmak izi veya yüz tanıma) iki adımlı doğrulama ve tek kullanımlık kurtarma kodları; yönetici tüm kullanıcılar için zorunlu kılabilir.
+- Tek oturum açma: PKCE, state ve nonce ile OpenID Connect yetkilendirme kodu akışı; kimlik belirtecinin imzası, yayıncısı, hedef kitlesi ve geçerlilik süresi denetlenir. LDAP/Active Directory yalnızca LDAPS veya StartTLS ile (yerel makine dışında). Dizin grupları rolleri ve sunucu gruplarını belirleyebilir; yerel yönetici hesabı her zaman çalışır, `reset-password` herhangi bir hesabı yeniden yerel hesaba çevirir. Yerel bir hesap, sağlayıcı girişiyle asla devralınmaz.
 - Hatalı giriş ve hatalı API anahtarı denemeleri IP bazında sınırlandırılır.
 - Kritik işlemler denetim kayıtlarına kullanıcı ve IP adresiyle yazılır.
 

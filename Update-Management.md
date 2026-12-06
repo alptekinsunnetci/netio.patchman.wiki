@@ -31,6 +31,10 @@ Rules such as "every Sunday at 03:00, security updates on the Web group, mainten
 not connect within the window, the job does not run and is marked *expired*. Optionally the server reboots within the
 window if the update requires it.
 
+With **Require an approval for each maintenance window** a window does not start on its own: an operator approves it
+with **Approve window**, in advance or while it is open. When the window opens unapproved, a notification is sent;
+a window that ends without approval is skipped and audited. Changing the schedule withdraws an approval.
+
 ![Scheduled update](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/schedule.png)
 
 ## Rolling updates

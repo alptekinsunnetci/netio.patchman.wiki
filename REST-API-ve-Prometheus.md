@@ -21,6 +21,8 @@ Authorization: Bearer npat_...
 | GET | `/api/v1/hosts/{id}/software` | Tanınan yazılımlar ve servisler |
 | GET | `/api/v1/hosts/{id}/health` | Kaynak kullanımı ve kontrollerin durumu |
 | GET | `/api/v1/hosts/{id}/score` | Güvenlik puanı ve ayrıntısı |
+| GET | `/api/v1/hosts/{id}/containers` | Çalışan konteynerler, imajları ve imaj açıkları |
+| GET | `/api/v1/hosts/{id}/sbom` | SBOM (`format=cyclonedx` veya `spdx`) |
 | POST | `/api/v1/hosts/{id}/jobs` | İş başlat (yazma yetkili anahtar) |
 | GET | `/api/v1/vulnerabilities` | Filodaki açıklar |
 | GET | `/api/v1/vulnerabilities/{cve}` | Açık ayrıntısı |

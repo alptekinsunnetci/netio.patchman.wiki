@@ -22,6 +22,8 @@ Tüm sunucular, bir grup veya tek bir sunucu için `kernel*`, `mysql-*`, `KB5034
 
 "Her pazar 03:00'te Web grubunda güvenlik güncellemeleri, bakım penceresi 2 saat" gibi kurallar. Ajan pencere içinde bağlanmazsa iş çalışmaz ve *süresi doldu* olarak işaretlenir. İsteğe bağlı olarak, gerekiyorsa sunucu pencere içinde yeniden başlatılır.
 
+**Her bakım penceresi için onay iste** seçiliyse pencere kendiliğinden başlamaz: bir operatör pencereyi önceden veya açıkken **Pencereyi onayla** ile onaylar. Pencere onaysız açıldığında bildirim gönderilir; onay almadan biten pencere atlanır ve denetim kaydına yazılır. Zamanlama değiştirilirse onay geri alınır.
+
 ![Zamanlanmış güncelleme](https://raw.githubusercontent.com/alptekinsunnetci/netio.patchman/main/docs/images/schedule.png)
 
 ## Kademeli güncellemeler

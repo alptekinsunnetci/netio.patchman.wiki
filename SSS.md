@@ -26,5 +26,8 @@ Varsayılan olarak Compose'daki PostgreSQL 17. İsterseniz SQLite veya dış bir
 **Arayüz hangi dillerde?**
 Türkçe, İngilizce, Almanca ve Rusça. Her kullanıcı kendi dilini seçer.
 
+**Kullanıcılar Active Directory veya tek oturum açma ile giriş yapabilir mi?**
+Evet: OpenID Connect (Keycloak, Microsoft Entra ID, Okta, Authentik…) ve LDAP/Active Directory, **Sistem Ayarları → Oturum açma** sayfasında kurulur. Dizin grupları rolü ve görünen sunucu gruplarını belirleyebilir. Yerel hesaplar çalışmaya devam eder.
+
 **Lisansı nedir?**
 Apache License 2.0 + Commons Clause: kullanabilir, değiştirebilir ve dağıtabilirsiniz, ancak yazılımı veya ona dayalı bir hizmeti satamazsınız. Ayrıntılar depodaki LICENSE dosyasında.

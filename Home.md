@@ -27,6 +27,10 @@ switch the language.
   deviation report.
 - **Compliance & audit:** One reporting engine, a shared evidence repository, four assessment frameworks, versions and
   PDF / CSV / JSON exports ([[Compliance and Audit|Compliance-and-Audit]]).
+- **Containers and SBOM:** The images of running Docker and Podman containers are scanned for vulnerabilities; a
+  server's packages are exported as CycloneDX or SPDX ([[Inventory and Software|Inventory-and-Software]]).
+- **Sign-in:** Local accounts, single sign-on (OpenID Connect) and LDAP/Active Directory with group mappings;
+  two-step verification with an authenticator app or passkeys ([[Security Model|Security-Model]]).
 - **Security scores, notification channels** (Slack, Teams, Telegram, webhook, Jira, ServiceNow, GLPI, Zabbix), a
   **REST API** and **Prometheus** metrics.
 
@@ -69,7 +73,7 @@ The full list and the distribution mappings are in the **Supported systems** sec
 | [README](https://github.com/alptekinsunnetci/netio.patchman#readme) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/README.tr.md) | Features, quick installation, configuration |
 | [Architecture and security model](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/architecture-and-security.md) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/mimari-ve-guvenlik.md) | Architecture, trust boundaries, threat model, hardening checklist |
 | [Installation and operations guide](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/installation.md) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kurulum.md) | Production setup, agents, backups, upgrades |
-| [User guide](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.md) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kullanim.md) | Every page of the dashboard |
+| [User guide](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.md) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/kullanim.md) · [Deutsch](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.de.md) · [Русский](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/usage.ru.md) | Every page of the dashboard |
 | [REST API and Prometheus](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/api.en.md) · [Türkçe](https://github.com/alptekinsunnetci/netio.patchman/blob/main/docs/api.md) | REST API, Prometheus, integrations |
 
 ## Contributing and contact

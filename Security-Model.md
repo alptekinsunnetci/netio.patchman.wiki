@@ -22,7 +22,12 @@ This page is a short summary. Components, data flows, trust boundaries, the thre
 - Every form submission passes a CSRF token and an Origin/Referer check; the Content Security Policy (CSP) blocks inline
   scripts.
 - Roles: **Administrator** > **Operator** > **Viewer**. Operators and viewers can be limited to certain groups.
-- Two-factor authentication (TOTP) and one-time recovery codes; an administrator can make it mandatory for all users.
+- Two-factor authentication with an authenticator app (TOTP) or passkeys (WebAuthn: phone, FIDO2 security key,
+  fingerprint or face unlock) and one-time recovery codes; an administrator can make it mandatory for all users.
+- Single sign-on: OpenID Connect authorization code flow with PKCE, state and nonce; the ID token's signature, issuer,
+  audience and expiry are checked. LDAP/Active Directory only over LDAPS or StartTLS (except on the local machine).
+  Directory groups can set roles and server groups; a local administrator account always works, and
+  `reset-password` turns any account back into a local one. A local account is never taken over by a provider sign-in.
 - Failed sign-ins and wrong API keys are rate-limited per IP.
 - Critical actions are written to the audit log with user and IP address.
 

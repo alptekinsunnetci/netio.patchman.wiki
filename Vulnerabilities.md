@@ -30,6 +30,14 @@ rating (Ubuntu priority, Debian urgency, Red Hat) → CVSS v2 → unknown.
 | False Positive | Does not affect the server |
 | Resolved | Set automatically when the package is updated |
 
+## Risk acceptance rules
+
+Recurring decisions are made once on the **Risk acceptance rules** page: a rule names CVEs and/or packages (globs such
+as `CVE-2024-*` or `linux-*`), optionally a server group and a highest severity, the status (Risk Accepted or False
+Positive), a reason and a term. It applies to every open finding without a manual decision, including findings found
+later. Actively exploited (KEV) vulnerabilities are left out unless the rule includes them. A paused rule takes no
+new findings; deleting a rule reopens the findings it decided. Every change is audited.
+
 ## Remediation times (SLA)
 
 Days per severity (default critical 15, high 30, medium 90, low 180). Overdue findings are marked, shown on the
